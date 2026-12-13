@@ -1,0 +1,289 @@
+/* Project (case study) pages.
+   Loads after system.css. Pick the page's colour with a body class:
+   accent-red, accent-purple or accent-yellow. */
+
+:root {
+  --header-h: 7.7rem;
+  --accent: var(--red);
+  --measure: 62ch;
+}
+
+@media (max-width: 768px) {
+  :root { --header-h: 8rem; }
+}
+
+.accent-red    { --accent: var(--red); }
+.accent-purple { --accent: var(--purple); }
+.accent-yellow { --accent: var(--yellow); }
+
+body {
+  background-color: var(--paper);
+  color: var(--ink);
+  padding: 0;
+}
+
+main {
+  padding: 0;
+  flex: none;
+}
+
+/* The header is sticky; give it a background so page content
+   doesn't run underneath the nav on long pages. */
+header {
+  background: var(--paper);
+}
+
+/* ---------- Title band ---------- */
+
+.project-hero {
+  background: var(--accent);
+  padding: clamp(2rem, 5vw, 4rem) var(--gutter);
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 3rem;
+  align-items: end;
+}
+
+/* No cover image: let the text use the full width */
+.project-hero--text-only {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.project-hero__title {
+  margin: 0 0 1.5rem;
+  font-size: clamp(3rem, 8vw, 8rem);
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+  text-wrap: balance;
+}
+
+.project-hero__summary {
+  margin: 0;
+  max-width: 46ch;
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1.3;
+  text-wrap: pretty;
+}
+
+.project-hero__cover {
+  margin: 0;
+}
+
+.project-hero__cover img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ---------- Project facts (role, year, tools) ---------- */
+
+.project-meta {
+  margin: 0;
+  padding: 2rem var(--gutter);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: 1.5rem 3rem;
+  font-size: 1.25rem;
+  line-height: 1.3;
+}
+
+.project-meta dt {
+  font-weight: 700;
+}
+
+.project-meta dd {
+  margin: 0.15rem 0 0;
+  font-weight: 500;
+}
+
+/* ---------- Body blocks ---------- */
+
+.project-body {
+  padding: 3rem var(--gutter) 4rem;
+  display: grid;
+  gap: 4rem;
+}
+
+.project-body:empty {
+  display: none;
+}
+
+.project-body p {
+  margin: 0 0 1em;
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.project-body h2 {
+  margin: 0 0 0.75rem;
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.project-body img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.project-body figure {
+  margin: 0;
+}
+
+.project-body figcaption {
+  margin-top: 0.6rem;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+/* Text: one readable column */
+.block--text {
+  max-width: var(--measure);
+}
+
+/* Text: heading on the left, copy on the right */
+.block--split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 3rem;
+}
+
+.block--split > div {
+  max-width: var(--measure);
+}
+
+/* Images: full width, two up, three up */
+.block--two,
+.block--three {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.block--two   { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.block--three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+/* Pull quote or one big statement */
+.block--statement p {
+  max-width: 24ch;
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 4rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+/* ---------- Next project ---------- */
+
+.project-next {
+  padding: 0 var(--gutter) 2rem;
+}
+
+/* A circle that stretches into a pill on hover, like the nav shapes */
+.next-pill {
+  --circle: 7rem;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: var(--circle);
+  padding: 1rem 2rem 1rem calc(var(--circle) + 1.5rem);
+  isolation: isolate;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.next-pill::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  z-index: -1;
+  width: var(--circle);
+  height: var(--circle);
+  transform: translateY(-50%);
+  border-radius: 999px;
+  background: var(--next-accent, var(--red));
+  transition: width 0.7s cubic-bezier(0.65, 0, 0.35, 1),
+              height 0.7s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* Resting shape is always a true circle, even when the title wraps */
+.next-pill:hover::before,
+.next-pill:focus-visible::before {
+  width: 100%;
+  height: 100%;
+}
+
+.next-pill__label {
+  font-size: 1.25rem;
+  font-weight: 500;
+}
+
+.next-pill__title {
+  font-size: clamp(1.75rem, 4vw, 3.25rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.project-all {
+  padding: 0 var(--gutter) 3rem;
+}
+
+.project-all a {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.project-all a:hover {
+  color: var(--red);
+}
+
+/* ---------- Footer matches the title band ---------- */
+
+footer {
+  background: var(--accent);
+}
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 768px) {
+  .project-hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+
+  .project-hero__summary {
+    font-size: 1.25rem;
+  }
+
+  .project-body {
+    gap: 3rem;
+  }
+
+  .block--split,
+  .block--two,
+  .block--three {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+
+  .next-pill {
+    --circle: 5rem;
+    padding: 1rem 1.5rem 1rem calc(var(--circle) + 1rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .next-pill::before {
+    transition: none;
+  }
+}

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<!--
+  PROJECT PAGE TEMPLATE
+
+  How to use
+  1. Copy this file to the site root (next to work.html) and name it after the project, e.g. myProject.html.
+  2. In the copy, delete the "../" at the start of every href and src, so paths match the other pages.
+  3. Set the colour on <body>: accent-red, accent-purple or accent-yellow.
+  4. Fill in the title, summary, cover image and blocks. Delete any block you don't need.
+  5. Add the project to work.html, and point the "Next project" link at the project that follows it.
+
+  This folder starts with an underscore, so GitHub Pages does not publish it.
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Project name | Aidan French</title>
+    <meta name="description" content="One sentence on what the project is." />
+    <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+    <link rel="stylesheet" href="../system.css" />
+    <link rel="stylesheet" href="../project.css" />
+    <link rel="stylesheet" href="https://use.typekit.net/tpo0que.css" />
+  </head>
+  <body class="accent-red">
+    <header>
+      <div class="mainLogo">
+        <a href="../home.html">
+          <img src="../assets/mainLogo.svg" alt="Aidan French" />
+        </a>
+      </div>
+      <nav class="navigation">
+        <a href="../about.html" class="about-button">ABOUT</a>
+        <a href="../work.html" class="work-button">WORK</a>
+        <a href="../contact.html" class="contact-button">CONTACT</a>
+      </nav>
+      <button class="hamburger" aria-label="Toggle menu">☰</button>
+    </header>
+
+    <main>
+      <!-- Title band. For no cover image, add the class project-hero--text-only and delete the <figure>. -->
+      <section class="project-hero">
+        <div>
+          <h1 class="project-hero__title">PROJECT<br />NAME</h1>
+          <p class="project-hero__summary">
+            Two or three sentences: what the project is, who it is for, and the idea behind it.
+          </p>
+        </div>
+        <figure class="project-hero__cover">
+          <img src="../assets/your_cover.png" alt="Describe what the cover image shows" />
+        </figure>
+      </section>
+
+      <!-- Facts. Optional, keep only what you have. -->
+      <dl class="project-meta">
+        <div><dt>Role</dt><dd>Designer</dd></div>
+        <div><dt>Year</dt><dd>2026</dd></div>
+        <div><dt>Tools</dt><dd>Illustrator, InDesign</dd></div>
+        <div><dt>Type</dt><dd>Course project</dd></div>
+      </dl>
+
+      <section class="project-body">
+        <!-- One readable column -->
+        <div class="block--text">
+          <h2>The problem</h2>
+          <p>What you set out to answer, in plain language.</p>
+          <p>A second paragraph if it needs one.</p>
+        </div>
+
+        <!-- Full-width image -->
+        <figure class="block--full">
+          <img src="../assets/your_image.png" alt="Describe the image" />
+          <figcaption>A short caption.</figcaption>
+        </figure>
+
+        <!-- Heading on the left, copy on the right -->
+        <div class="block--split">
+          <h2>Process</h2>
+          <div>
+            <p>Research, sketches, rejected directions. Showing the thinking is what makes a first portfolio convincing.</p>
+          </div>
+        </div>
+
+        <!-- Two images side by side -->
+        <div class="block--two">
+          <figure>
+            <img src="../assets/your_image_a.png" alt="Describe the image" />
+            <figcaption>Caption A.</figcaption>
+          </figure>
+          <figure>
+            <img src="../assets/your_image_b.png" alt="Describe the image" />
+            <figcaption>Caption B.</figcaption>
+          </figure>
+        </div>
+
+        <!-- Three images in a row -->
+        <div class="block--three">
+          <figure><img src="../assets/your_image_a.png" alt="Describe the image" /></figure>
+          <figure><img src="../assets/your_image_b.png" alt="Describe the image" /></figure>
+          <figure><img src="../assets/your_image_c.png" alt="Describe the image" /></figure>
+        </div>
+
+        <!-- One big sentence -->
+        <div class="block--statement">
+          <p>The one line you want people to remember.</p>
+        </div>
+      </section>
+
+      <!-- Next project. Set --next-accent to the colour of the project it points to. -->
+      <nav class="project-next" aria-label="More work">
+        <a class="next-pill" href="../work.html" style="--next-accent: var(--purple)">
+          <span class="next-pill__label">Next project</span>
+          <span class="next-pill__title">Next project name</span>
+        </a>
+      </nav>
+      <p class="project-all"><a href="../work.html">See all work</a></p>
+    </main>
+
+    <footer>
+      <p>&copy; 2026 Aidan French. All rights reserved.</p>
+    </footer>
+
+    <script>
+      const hamburger = document.querySelector(".hamburger");
+      const navigation = document.querySelector(".navigation");
+
+      hamburger.addEventListener("click", () => {
+        navigation.classList.toggle("active");
+      });
+    </script>
+  </body>
+</html>
