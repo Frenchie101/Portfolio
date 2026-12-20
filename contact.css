@@ -109,8 +109,8 @@ h1 {
 
 .message-pill {
   scroll-margin-top: 9rem;
-  width: 90.6%;
-  border-radius: 0 11.3vw 11.3vw 0;
+  width: 84%;
+  border-radius: 0 10vw 10vw 0;
 }
 
 .contact-panel .toggle {
@@ -119,8 +119,8 @@ h1 {
   justify-content: space-between;
   width: 100%;
   padding-inline: var(--edge) 4vw;
-  min-height: 22.6vw;
-  font-size: 9.7vw;
+  min-height: 20vw;
+  font-size: 8.8vw;
   letter-spacing: -.07em;
   scroll-margin-top: 9rem;
 }
@@ -128,7 +128,7 @@ h1 {
 .close { display: none; font-size: max(2.75rem, 6vw); }
 .expanded .close { display: block; }
 .expanded .toggle { min-height: max(5rem, 10vw); font-size: max(1.45rem, 5.45vw); }
-.expanded .message-pill { border-radius: 0 6.6vw 6.6vw 0; }
+.expanded .message-pill { width: 90.6%; border-radius: 0 6.6vw 6.6vw 0; }
 
 .fields { display: grid; grid-template-rows: 0fr; }
 .expanded .fields { grid-template-rows: 1fr; }
@@ -151,7 +151,8 @@ h1 {
   border: 0;
   border-bottom: 2px solid;
   border-radius: 0;
-  padding: .4em 0;
+  margin-top: .75rem;
+  padding: .5em .75em;
   background: transparent;
   font: 500 max(1.125rem, 1.7vw)/1.2 "new-order", sans-serif;
   color: black;
@@ -172,8 +173,8 @@ h1 {
 #cf-form :is(input, textarea):focus {
   border-color: transparent;
   border-radius: .75rem;
-  outline: 3px solid black;
-  outline-offset: 2px;
+  outline: 2px solid black;
+  outline-offset: 0;
 }
 #cf-form button:focus-visible { border-radius: .5rem; }
 .contact-panel :focus-visible { outline: 3px solid black; outline-offset: 3px; }
@@ -188,17 +189,17 @@ h1 {
   color: inherit;
   text-decoration: none;
   padding-left: var(--edge);
-  min-height: max(4rem, 13.1vw);
-  font-size: max(2rem, 6.45vw);
+  min-height: max(3.6rem, 11.6vw);
+  font-size: max(1.8rem, 5.85vw);
   letter-spacing: -.06em;
 }
 .instagram {
-  width: 79%;
+  width: 73%;
   justify-self: end;
   border-radius: 50vw 0 0 50vw;
   padding-left: 7vw;
 }
-.linkedin { width: 54%; }
+.linkedin { width: 50%; }
 .expanded .social { min-height: max(3.5rem, 7.5vw); font-size: max(1.65rem, 4.2vw); }
 .expanded { gap: max(.9rem, 1.6vw); }
 .social:is(:hover, :focus-visible) { width: 95%; }
@@ -214,10 +215,11 @@ h1 {
 
 @media (max-width: 600px) {
   .contact-panel { padding-top: 2rem; }
-  .message-pill { width: 95%; }
-  .contact-panel .toggle { min-height: 26vw; font-size: 9vw; }
+  .message-pill { width: 88%; }
+  .expanded .message-pill { width: 95%; }
+  .contact-panel .toggle { min-height: 23vw; font-size: 8.2vw; }
   .expanded .toggle { min-height: 5rem; }
   .names { grid-template-columns: 1fr; gap: 1.5rem; margin-bottom: 1.5rem; }
   #cf-form button { margin-block: 1rem; }
-  .linkedin { width: 68%; }
+  .linkedin { width: 63%; }
 }
