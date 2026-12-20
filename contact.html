@@ -3,13 +3,14 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Aidan French</title>
+    <title>Contact — Aidan French</title>
     <link rel="stylesheet" href="system.css" />
     <link rel="stylesheet" href="contact.css" />
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
     <link rel="stylesheet" href="https://use.typekit.net/tpo0que.css">
   </head>
   <body>
+    <div class="fade-overlay" id="fade"></div>
     <header>
   <div class="mainLogo">
     <a href="home.html">
@@ -36,47 +37,33 @@
 <h1> CONTACT </h1>
       </section>
 
-      <section class="content">
-        <div class="cf-wrap">
-    <div id="cf-form">
-      <div class="cf-row">
-        <div>
-          <label class="cf-label">First name</label>
-          <input id="fname" class="cf-input" type="text" placeholder="John" />
+      <section class="contact-panel" aria-labelledby="hello">
+        <div class="invitation">
+          <h2 id="hello">Say hi :)</h2>
+          <a href="mailto:aidanfrench101@gmail.com">aidanfrench101@gmail.com →</a>
         </div>
-        <div>
-          <label class="cf-label">Last name</label>
-          <input id="lname" class="cf-input" type="text" placeholder="Smith" />
+
+        <form id="cf-form" action="https://formspree.io/f/xpqojejv" method="post">
+          <div class="names">
+            <label>First name<input name="first" autocomplete="given-name" required></label>
+            <label>Last name<input name="last" autocomplete="family-name" required></label>
+          </div>
+          <label>Email<input name="email" type="email" autocomplete="email" required></label>
+          <label>Message<textarea name="message" rows="4" required></textarea></label>
+          <p role="alert" id="cf-error"></p>
+          <button type="submit">Send message →</button>
+        </form>
+
+        <div id="cf-success" hidden>
+          <h3 tabindex="-1">Message sent!</h3>
+          <p>Thanks for reaching out. I’ll be in touch soon.</p>
+          <button type="button">Send another →</button>
         </div>
-      </div>
-
-      <div class="cf-field">
-        <label class="cf-label">Email <span>*</span></label>
-        <input id="email" class="cf-input" type="email" placeholder="JohnSmith@example.com" />
-      </div>
-
-      <div class="cf-field">
-        <label class="cf-label">Message</label>
-        <textarea id="message" class="cf-textarea" placeholder="Your message..."></textarea>
-      </div>
-
-      <p id="cf-error" class="cf-error"></p>
-
-      <div class="cf-footer">
-        <button id="cf-submit" class="cf-btn" onclick="handleSubmit()">Send</button>
-      </div>
-    </div>
-
-    <div id="cf-success" class="cf-success">
-      <p style="font-size: 16px; font-weight: 500;">Message sent!</p>
-      <p style="font-size: 14px; color: #666;">Thanks for reaching out. I'll be in touch soon.</p>
-      <button class="cf-btn" style="margin-top: 1rem;" onclick="resetForm()">Send another</button>
-    </div>
       </section>
     </main>
-    
-      <footer>
-      <p> &copy; 2026 Aidan French. All rights reserved.</p>
+    <footer>
+      <span>© 2026 Aidan French</span>
+      <a href="work.html">View work →</a>
     </footer>
      <script src="contact.js"></script>
 

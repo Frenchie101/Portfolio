@@ -106,57 +106,52 @@ Object.entries(configs).forEach(([id, cfg]) => {
 });
 
 
-async function handleSubmit() {
-      const fname = document.getElementById('fname').value.trim();
-      const lname = document.getElementById('lname').value.trim();
-      const email = document.getElementById('email').value.trim();
-      const message = document.getElementById('message').value.trim();
-      const err = document.getElementById('cf-error');
-      const btn = document.getElementById('cf-submit');
+const form = document.querySelector('#cf-form');
+const success = document.querySelector('#cf-success');
+const errorText = document.querySelector('#cf-error');
+const submitButton = form.querySelector('button');
 
-      if (!fname || !lname || !email || !message) {
-        err.textContent = 'Please fill out all fields.';
-        err.style.display = 'block';
-        return;
-      }
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        err.textContent = 'Please enter a valid email address.';
-        err.style.display = 'block';
-        return;
-      }
+form.addEventListener('submit', async event => {
+  event.preventDefault();
+  if (submitButton.disabled) return;
+  errorText.textContent = '';
+  const fields = Array.from(form.querySelectorAll('[required]'));
+  const blank = fields.find(field => !field.value.trim());
+  if (blank) {
+    blank.focus();
+    errorText.textContent = 'Please fill in all fields.';
+    return;
+  }
 
-      err.style.display = 'none';
-      btn.textContent = 'Sending...';
-      btn.disabled = true;
+  const data = new FormData(form);
+  const label = submitButton.textContent;
+  submitButton.disabled = true;
+  submitButton.textContent = 'Sending…';
+  try {
+    const response = await fetch(form.action, {
+      method: 'POST',
+      headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        name: data.get('first').trim() + ' ' + data.get('last').trim(),
+        email: data.get('email').trim(),
+        message: data.get('message').trim()
+      })
+    });
+    if (!response.ok) throw new Error('Submission failed');
+    form.hidden = true;
+    success.hidden = false;
+    success.querySelector('h3').focus();
+  } catch {
+    errorText.textContent = 'Your message couldn’t be sent. Please try again or email me directly.';
+  } finally {
+    submitButton.disabled = false;
+    submitButton.textContent = label;
+  }
+});
 
-      try {
-        const res = await fetch('https://formspree.io/f/xpqojejv', {
-          method: 'POST',
-          headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
-          body: JSON.stringify({ name: `${fname} ${lname}`, email, message })
-        });
-
-        if (res.ok) {
-          document.getElementById('cf-form').style.display = 'none';
-          document.getElementById('cf-success').style.display = 'block';
-        } else {
-          err.textContent = 'Something went wrong. Please try again.';
-          err.style.display = 'block';
-          btn.textContent = 'Send';
-          btn.disabled = false;
-        }
-      } catch {
-        err.textContent = 'Network error. Please check your connection and try again.';
-        err.style.display = 'block';
-        btn.textContent = 'Send';
-        btn.disabled = false;
-      }
-    }
-
-    function resetForm() {
-      ['fname','lname','email','message'].forEach(id => document.getElementById(id).value = '');
-      document.getElementById('cf-submit').textContent = 'Send';
-      document.getElementById('cf-submit').disabled = false;
-      document.getElementById('cf-form').style.display = 'block';
-      document.getElementById('cf-success').style.display = 'none';
-    }
+success.querySelector('button').addEventListener('click', () => {
+  form.reset();
+  success.hidden = true;
+  form.hidden = false;
+  form.querySelector('input').focus();
+});
