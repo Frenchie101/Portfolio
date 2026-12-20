@@ -89,11 +89,6 @@ h1 {
   line-height: 1;
 }
 
-.contact-panel h2 {
-  margin: 0 0 0 var(--edge);
-  letter-spacing: -.075em;
-  font-size: max(4rem, 13vw);
-}
 
 .contact-panel button {
   font: inherit;
@@ -174,6 +169,13 @@ h1 {
 }
 #cf-form button:hover { text-decoration: underline; }
 #cf-form button:disabled { cursor: wait; }
+#cf-form :is(input, textarea):focus {
+  border-color: transparent;
+  border-radius: .75rem;
+  outline: 3px solid black;
+  outline-offset: 2px;
+}
+#cf-form button:focus-visible { border-radius: .5rem; }
 .contact-panel :focus-visible { outline: 3px solid black; outline-offset: 3px; }
 .contact-panel .toggle:focus-visible, .social:focus-visible {
   outline-offset: -6px;
