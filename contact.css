@@ -225,23 +225,4 @@ h1 {
   .linkedin { width: 63%; }
 }
 
-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 1rem;
-  padding: clamp(1.5rem, 3vw, 4rem) max(1.25rem, 3.6vw);
-  background: var(--yellow);
-  color: black;
-  font-size: max(1rem, 1.35vw);
-}
-
-footer a {
-  color: inherit;
-  font-weight: 700;
-  text-transform: uppercase;
-  text-decoration: none;
-}
-
-footer a:is(:hover, :focus-visible) { color: #bf2030; }
+footer { background: var(--yellow); }
