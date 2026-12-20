@@ -107,7 +107,32 @@ Object.entries(configs).forEach(([id, cfg]) => {
 
 
 const form = document.querySelector('#cf-form');
-const success = document.querySelector('#cf-success');
+const toggle = document.querySelector('.toggle');
+const panel = document.querySelector('.contact-panel');
+const fieldsWrapper = document.querySelector('.fields');
+
+function setExpanded(open, sent = false) {
+  panel.classList.toggle('expanded', open);
+  toggle.setAttribute('aria-expanded', String(open));
+  toggle.firstElementChild.textContent = sent ? 'Message sent :)' : 'Send a message';
+  fieldsWrapper.inert = !open;
+  if (!open) {
+    toggle.focus({ preventScroll: true });
+  } else {
+    // Once the pill grows, reveal fields that opened below the fold.
+    const pill = panel.querySelector(".message-pill");
+    Promise.allSettled(fieldsWrapper.getAnimations().map(a => a.finished)).then(() => {
+      if (!fieldsWrapper.inert && pill.getBoundingClientRect().bottom > innerHeight) {
+        pill.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+      }
+    });
+  }
+}
+
+toggle.addEventListener('click', () => setExpanded(fieldsWrapper.inert));
+panel.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && !fieldsWrapper.inert) setExpanded(false);
+});
 const errorText = document.querySelector('#cf-error');
 const submitButton = form.querySelector('button');
 
@@ -132,26 +157,19 @@ form.addEventListener('submit', async event => {
       method: 'POST',
       headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        name: data.get('first').trim() + ' ' + data.get('last').trim(),
+        name: data.get('name').trim(),
         email: data.get('email').trim(),
         message: data.get('message').trim()
       })
     });
     if (!response.ok) throw new Error('Submission failed');
-    form.hidden = true;
-    success.hidden = false;
-    success.querySelector('h3').focus();
+    form.reset();
+    setExpanded(false, true);
+    toggle.scrollIntoView({ block: 'nearest' });
   } catch {
-    errorText.textContent = 'Your message couldn’t be sent. Please try again or email me directly.';
+    errorText.textContent = 'Your message couldn’t be sent. Please retry or email aidanfrench101@gmail.com.';
   } finally {
     submitButton.disabled = false;
     submitButton.textContent = label;
   }
-});
-
-success.querySelector('button').addEventListener('click', () => {
-  form.reset();
-  success.hidden = true;
-  form.hidden = false;
-  form.querySelector('input').focus();
 });

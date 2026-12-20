@@ -38,33 +38,27 @@
       </section>
 
       <section class="contact-panel" aria-labelledby="hello">
-        <div class="invitation">
-          <h2 id="hello">Say hi :)</h2>
-          <a href="mailto:aidanfrench101@gmail.com">aidanfrench101@gmail.com →</a>
-        </div>
-
-        <form id="cf-form" action="https://formspree.io/f/xpqojejv" method="post">
-          <div class="names">
-            <label>First name<input name="first" autocomplete="given-name" required></label>
-            <label>Last name<input name="last" autocomplete="family-name" required></label>
+        <h2 id="hello">Say hi :)</h2>
+        <div class="message-pill">
+          <button class="toggle" aria-expanded="false" aria-controls="cf-form">
+            <span>Send a message</span><span class="close" aria-hidden="true">×</span>
+          </button>
+          <div class="fields" inert>
+            <form id="cf-form" action="https://formspree.io/f/xpqojejv" method="post">
+              <div class="names">
+                <label>Name<input name="name" autocomplete="name" required></label>
+                <label>Email<input name="email" type="email" autocomplete="email" required></label>
+              </div>
+              <label>Message<textarea name="message" rows="3" required></textarea></label>
+              <p role="alert" id="cf-error"></p>
+              <button type="submit">Send</button>
+            </form>
           </div>
-          <label>Email<input name="email" type="email" autocomplete="email" required></label>
-          <label>Message<textarea name="message" rows="4" required></textarea></label>
-          <p role="alert" id="cf-error"></p>
-          <button type="submit">Send message →</button>
-        </form>
-
-        <div id="cf-success" hidden>
-          <h3 tabindex="-1">Message sent!</h3>
-          <p>Thanks for reaching out. I’ll be in touch soon.</p>
-          <button type="button">Send another →</button>
         </div>
+        <a class="social instagram" aria-disabled="true">Instagram</a>
+        <a class="social linkedin" aria-disabled="true">LinkedIn</a>
       </section>
     </main>
-    <footer>
-      <span>© 2026 Aidan French</span>
-      <a href="work.html">View work →</a>
-    </footer>
      <script src="contact.js"></script>
 
      <script>
