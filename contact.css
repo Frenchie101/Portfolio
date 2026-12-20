@@ -76,9 +76,10 @@ h1 {
 }
  
  
+.contact-panel, footer { --yellow: #cfc34c; }
+
 .contact-panel {
   --edge: max(1.25rem, 3.6vw);
-  --yellow: #cfc34c;
   display: grid;
   gap: max(1rem, 3.2vw);
   padding: 2vw 0 max(4rem, 6vw);
@@ -223,3 +224,24 @@ h1 {
   #cf-form button { margin-block: 1rem; }
   .linkedin { width: 63%; }
 }
+
+footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: clamp(1.5rem, 3vw, 4rem) max(1.25rem, 3.6vw);
+  background: var(--yellow);
+  color: black;
+  font-size: max(1rem, 1.35vw);
+}
+
+footer a {
+  color: inherit;
+  font-weight: 700;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+footer a:is(:hover, :focus-visible) { color: #bf2030; }
