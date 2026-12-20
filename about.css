@@ -169,12 +169,3 @@ h1 {
 
 .profile-copy h2 { margin-bottom: 1em; }
 .profile-copy p, .profile-details p { text-wrap: pretty; }
-
-header.is-scrolled { background: #fdfdfd; }
-header.is-hidden:not(:focus-within):not(:has(.navigation.active)) {
-  transform: translateY(-100%);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  header { transition: transform 180ms ease-out; }
-}

@@ -124,15 +124,3 @@ Object.entries(configs).forEach(([id, cfg]) => {
 //   const pill = document.querySelector('.about-hero__pill');
 //   animatePillIn(pill);
 // });
-// Keep the opening view intact and reveal the menu on upward scroll.
-{
-  const header = document.querySelector('header');
-  let previous = 0;
-  window.addEventListener('scroll', () => {
-    const y = Math.max(0, window.scrollY);
-    if (y > 0 && Math.abs(y - previous) < 6) return;
-    header.classList.toggle('is-scrolled', y > 0);
-    header.classList.toggle('is-hidden', y > header.offsetHeight && y > previous);
-    previous = y;
-  }, { passive: true });
-}

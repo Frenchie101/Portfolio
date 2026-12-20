@@ -68,7 +68,6 @@ main {
  
 /* ---------- Content below the hero ---------- */
  
-header { background: #fdfdfd; }
 
 .intro, .selection, footer {
   --gutter: max(1.5rem, 3.44vw);
@@ -94,10 +93,32 @@ main a, footer a {
   padding: 3vw var(--gutter) 8vw 0;
 }
 
-.intro img {
-  width: 17vw;
-  justify-self: end;
-  transform: translateX(-8.5%) rotate(90deg);
+/* Extend the favicon bands to the edge while keeping their rounded ends concentric. */
+.intro-mark {
+  --height: 17vw;
+  position: relative;
+  height: var(--height);
+  background: #5e5aa7;
+}
+
+.intro-mark, .intro-mark::before, .intro-mark::after {
+  border-radius: 0 100vw 100vw 0;
+}
+
+.intro-mark::before, .intro-mark::after {
+  content: "";
+  position: absolute;
+  inset: var(--inset) var(--inset) var(--inset) 0;
+}
+
+.intro-mark::before {
+  --inset: calc(var(--height) / 6);
+  background: #cfc34c;
+}
+
+.intro-mark::after {
+  --inset: calc(var(--height) / 3);
+  background: #bf2030;
 }
 
 .intro h1 {
@@ -174,7 +195,7 @@ footer a:is(:hover, :focus-visible) { color: #cfc34c; }
 
 @media (max-width: 700px) {
   .intro { padding-block: 2rem 4rem; align-items: start; }
-  .intro img { margin-top: .35rem; width: min(17vw, (23.4vw - var(--gutter)) / 1.17); }
+  .intro-mark { margin-top: .35rem; --height: min(17vw, (23.4vw - var(--gutter)) / 1.17); }
   .intro h1 { font-size: max(1.4rem, 5.8vw); }
   .selection { grid-template-columns: 1fr; gap: 2rem; padding-bottom: 2rem; }
   .selection h2 { font-size: 10.8vw; margin: 0; }
