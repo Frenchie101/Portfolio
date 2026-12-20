@@ -157,18 +157,33 @@ main a, footer a {
   object-fit: cover;
 }
 
+/* Bring the second row closer without shifting the heading or footer gap. */
+.project:first-of-type { margin-bottom: -1.25vw; }
 .project:first-of-type img { aspect-ratio: 1408 / 695; }
 
 .caption {
   display: flex;
   align-items: center;
   gap: clamp(.8rem, 1.5vw, 2rem);
-  margin-top: 1vw;
-  font-size: max(.875rem, 1.3vw);
+  margin-top: 1.5vw;
+  font-size: clamp(.9375rem, 1.5vw, 1.7rem);
   letter-spacing: .015em;
   font-weight: 500;
   line-height: 1;
 }
+
+.caption > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-self: stretch;
+}
+
+.caption span, .caption h3, .caption small {
+  text-box: trim-both cap alphabetic;
+}
+
+.caption small { font-size: inherit; }
 
 .caption span {
   font-size: clamp(3rem, 5.3vw, 6rem);
@@ -177,8 +192,8 @@ main a, footer a {
 }
 
 .caption h3 {
-  margin: 0 0 .08em;
-  font-size: max(1.25rem, 2.3vw);
+  margin: 0;
+  font-size: clamp(1.35rem, 2.65vw, 3rem);
   letter-spacing: -.045em;
 }
 
@@ -200,6 +215,7 @@ footer a:is(:hover, :focus-visible) { color: #cfc34c; }
   .selection { grid-template-columns: 1fr; gap: 2rem; padding-bottom: 2rem; }
   .selection h2 { font-size: 10.8vw; margin: 0; }
   .project:last-of-type { margin: 0; }
+  .project:first-of-type { margin-bottom: -.375rem; }
   .project:first-of-type img { aspect-ratio: 1.45; }
   .caption { margin-top: .6rem; }
   footer { padding-top: 1rem; }
