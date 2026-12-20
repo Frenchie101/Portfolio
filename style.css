@@ -68,6 +68,114 @@ main {
  
 /* ---------- Content below the hero ---------- */
  
-.content {
-  padding: 2rem 1.5rem;
+header { background: #fdfdfd; }
+
+.intro, .selection, footer {
+  --gutter: max(1.5rem, 3.44vw);
+  color: #101010;
+}
+
+main a, footer a {
+  color: inherit;
+  text-transform: uppercase;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+main a:hover, footer a:hover { color: #5e5aa7; }
+
+.intro {
+  display: grid;
+  grid-template-columns: 23vw 1fr;
+  gap: 3.5vw;
+  align-items: center;
+  overflow: clip;
+  padding: 3vw var(--gutter) 8vw 0;
+}
+
+.intro img {
+  width: 22vw;
+  justify-self: end;
+  transform: translateX(-27%) rotate(90deg);
+}
+
+.intro h1 {
+  margin: 0 0 .4em;
+  font-size: 4.23vw;
+  font-weight: 500;
+  letter-spacing: -.025em;
+  line-height: 1.05;
+}
+
+.intro a { font-size: max(1rem, 1.75vw); }
+
+.selection {
+  display: grid;
+  grid-template-columns: 790fr 570fr;
+  gap: 7vw 3.17vw;
+  padding: 0 var(--gutter) 2.5vw;
+  text-transform: uppercase;
+}
+
+.selection h2, .project:first-of-type, .all-work { grid-column: 1 / -1; }
+.selection h2, footer {
+  margin: 0;
+  font-size: 11.55vw;
+  letter-spacing: -.06em;
+  line-height: 1;
+}
+
+.selection h2 { margin-bottom: -5vw; }
+.project:last-of-type { margin-top: 11.9vw; }
+.project img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.45;
+  object-fit: cover;
+}
+
+.project:first-of-type img { aspect-ratio: 1408 / 695; }
+
+.caption {
+  display: flex;
+  align-items: center;
+  gap: clamp(.8rem, 1.5vw, 2rem);
+  margin-top: 1vw;
+  font-size: max(.875rem, 1.4vw);
+  font-weight: 500;
+  line-height: 1;
+}
+
+.caption span {
+  font-size: clamp(3rem, 5.3vw, 6rem);
+  font-weight: 800;
+  letter-spacing: -.07rem;
+}
+
+.caption h3 {
+  margin: 0 0 .08em;
+  font-size: max(1.25rem, 2.3vw);
+  letter-spacing: -.07rem;
+}
+
+.all-work { font-size: max(1.25rem, 2.25vw); }
+footer {
+  padding: 2vw var(--gutter) 19vw;
+  background: black;
+  color: white;
+  font-size: 13.36vw;
+  text-align: left;
+}
+
+footer a:hover { color: #cfc34c; }
+
+@media (max-width: 700px) {
+  .intro { padding-block: 2rem 4rem; align-items: start; }
+  .intro h1 { font-size: max(1.4rem, 5.8vw); }
+  .selection { grid-template-columns: 1fr; gap: 2rem; padding-bottom: 2rem; }
+  .selection h2 { font-size: 10.8vw; margin: 0; }
+  .project:last-of-type { margin: 0; }
+  .project:first-of-type img { aspect-ratio: 1.45; }
+  .caption { margin-top: .6rem; }
+  footer { padding-top: 1rem; }
 }

@@ -200,4 +200,5 @@ footer {
     margin-top: 1.5rem; 
     align-self: center;
   }
-} 
+}
+.work-item[id] { scroll-margin-top: 9rem; }
