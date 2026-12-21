@@ -76,6 +76,8 @@ h1 {
 }
  
  
+footer { --copyright-opacity: .9; }
+
 .profile, footer {
   background: #5e5aa7;
   color: white;

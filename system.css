@@ -77,11 +77,20 @@ main {
 
 footer {
   text-align: center;
-  padding: 1rem;
+  padding: max(2rem, 3.44vw) 1rem;
   width: 100%;
   font-family: "new-order", sans-serif;
   font-size: 1rem;
   font-weight: 500;
+}
+
+footer small {
+  display: block;
+  font-size: max(.875rem, 1.06vw);
+  font-weight: 400;
+  text-transform: none;
+  text-align: center;
+  opacity: var(--copyright-opacity, .75);
 }
 
 @media (max-width: 768px) {

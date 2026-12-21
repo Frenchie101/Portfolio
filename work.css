@@ -82,9 +82,7 @@ h1 {
   background: #bf2030;
 }
 
-footer {
-  background: #bf2030;
-}
+
 
 
 .work-list {
@@ -169,6 +167,8 @@ footer {
 }
 
 footer {
+  --copyright-opacity: .9;
+  color: white;
   background: #bf2030;
 }
 
