@@ -50,8 +50,8 @@ main {
   font-size: clamp(5rem, 12.5vw, 20rem);
   font-weight: 700;
   line-height: 0.8;
-  letter-spacing: -0.15em;     /* tight, overlapping letters like the mockup */
-  pointer-events: none;        /* never blocks hover on the shapes */
+  letter-spacing: -0.15em;     
+  pointer-events: none;        
 }
 
 .fade-overlay {
