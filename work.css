@@ -91,16 +91,10 @@ h1 {
   margin-bottom: clamp(40px, 4.25vw, 82px);
 }
 
-.work-grid button {
+.work-grid a {
   display: block;
-  width: 100%;
-  padding: 0;
-  background: none;
   color: inherit;
-  border: 0;
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
+  text-decoration: none;
 }
 
 .art {
@@ -160,45 +154,12 @@ h1 {
   letter-spacing: -.02em;
 }
 
-.work-grid button:is(:hover, :focus-visible) { color: #bf2030; }
+.work-grid a:is(:hover, :focus-visible) { color: #bf2030; }
 @media (prefers-reduced-motion: no-preference) {
-  .work-grid button { transition: color .2s; }
+  .work-grid a { transition: color .2s; }
   .work-grid .art > * { transition: transform .35s; }
-  .work-grid button:is(:hover, :focus-visible) .art > * { transform: scale(1.045); }
+  .work-grid a:is(:hover, :focus-visible) .art > * { transform: scale(1.045); }
 }
-
-.project-preview {
-  width: min(88vw, 120vh);
-  border: none;
-  background: #101010;
-  color: white;
-  padding: 0;
-  font-family: inherit;
-}
-
-.project-preview::backdrop { background: #000b; }
-.project-preview button {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  z-index: 1;
-  border: none;
-  border-radius: 50%;
-  width: 44px;
-  height: 44px;
-  background: black;
-  color: white;
-  font-size: 24px;
-  cursor: pointer;
-}
-
-.project-preview h2 {
-  margin: 20px 20px 0;
-  font-size: clamp(20px, 3vw, 44px);
-  text-transform: uppercase;
-  letter-spacing: -.055em;
-}
-.project-preview p { margin: 6px 20px 20px; font-size: max(15px, 1.8vw); }
 
 @media (max-width: 700px) {
   .work-grid { grid-template-columns: 100%; scroll-margin-top: 76px; }

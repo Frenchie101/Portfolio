@@ -1,17 +1,16 @@
 <!DOCTYPE html>
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>No Key Required</title>
-    <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
-    <link rel="stylesheet" href="system.css">
-    <link rel="stylesheet" href=".css">
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Book of Sand | Aidan French</title>
+    <link rel="stylesheet" href="system.css" />
+    <link rel="stylesheet" href="project.css" />
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
     <link rel="stylesheet" href="https://use.typekit.net/tpo0que.css" />
-</head>
-
-<body>
-<header>
+  </head>
+  <body>
+    <header>
       <div class="mainLogo">
         <a href="./">
           <img src="assets/mainLogo.svg" alt="Aidan French" />
@@ -24,8 +23,48 @@
       </nav>
       <button class="hamburger" aria-label="Toggle menu">☰</button>
     </header>
-</body>
-<footer>
-    <small>&copy; 2026 Aidan French. All rights reserved.</small>
-</footer>
+    <main class="project-page" aria-label="Book of Sand">
+      <div class="media cover" aria-hidden="true"></div>
+      <h1>Book of Sand</h1>
+      <section class="project-copy">
+        <h2>The Project</h2>
+        <p>Inspired by Jorge Luis Borges’s “The Book of Sand,” this website explores how nonlinear navigation can confuse a reader and make them feel trapped.</p>
+      </section>
+      <div class="project-gallery" aria-hidden="true">
+        <div class="media"></div>
+        <div class="media"></div>
+        <div class="media"></div>
+        <div class="media"></div>
+      </div>
+      <section class="project-copy">
+        <h2>Challenges</h2>
+        <p>Project challenges coming soon.</p>
+      </section>
+      <div class="media wide" aria-hidden="true"></div>
+      <section class="project-copy">
+        <h2>Outcome</h2>
+        <p>Project outcome coming soon.</p>
+      </section>
+      <div class="project-pair" aria-hidden="true">
+        <div class="media"></div>
+        <div class="media"></div>
+      </div>
+      <nav id="project-links" class="project-links" aria-label="Browse projects">
+        <a href="ledge.html" aria-label="Previous project, Ledge">Previous</a>
+        <a href="work.html#projects">All Work</a>
+        <a href="noKeyRequired.html" aria-label="Next project, No Key Required">Next</a>
+      </nav>
+    </main>
+    <footer>
+      <small>&copy; 2026 Aidan French. All rights reserved.</small>
+    </footer>
+    <script>
+      const hamburger = document.querySelector(".hamburger");
+      const navigation = document.querySelector(".navigation");
+
+      hamburger.addEventListener("click", () => {
+        navigation.classList.toggle("active");
+      });
+    </script>
+  </body>
 </html>
