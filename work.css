@@ -76,94 +76,132 @@ h1 {
 }
  
  
-.content {
-  padding: 2rem var(--gutter);
-  padding-top: 4rem;
-  background: #bf2030;
+.work-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 var(--gutter);
+  padding: var(--gutter) var(--gutter) 6vw;
+  scroll-margin-top: 90px;
+  background: white;
+  color: #101010;
 }
 
-
-
-
-.work-list {
-  display: flex;
-  flex-direction: column;
-  gap: 3rem;
+.work-grid article {
+  container-type: inline-size;
+  margin-bottom: clamp(40px, 4.25vw, 82px);
 }
- 
-.work-item {
-  display: flex;
-  align-items: stretch; 
-  gap: 3rem;
-  padding-bottom: 3rem;
-  margin-block: 1rem;
+
+.work-grid button {
+  display: block;
+  width: 100%;
+  padding: 0;
+  background: none;
+  color: inherit;
+  border: 0;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
 }
- 
-.work-item__media {
-  flex: 1;
-  height: 380px;
-  background: #bf2030;
+
+.art {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 700 / 380;
+  overflow: hidden;
+  background: #101010;
+  color: white;
+  container-type: inline-size;
 }
- 
-.work-item__media img {
+
+.art img {
   width: 100%;
   height: 100%;
-  object-fit: cover; 
+  object-fit: cover;
+}
+
+.art strong {
+  font-size: 18cqw;
+  line-height: .91;
+  letter-spacing: -.07em;
+  text-align: center;
+}
+
+.project-name {
   display: block;
-}
- 
-.work-item__content {
-  flex: 1;
-  height: 380px;
-  display: flex;
-  flex-direction: column;
-}
- 
-.work-item__header {
-  display: flex;
-  gap: 2rem;
-  align-items: center;
-  font-size: 2rem;
-  letter-spacing: -0.07rem;
-  padding: 0;
-  justify-content: flex-start;
-}
- 
-.work-item__number {
-  font-size: 6rem;
-  font-weight: 800;
+  margin-top: clamp(14px, 3cqw, 24px);
+  font-size: max(22px, 6.65cqw);
   line-height: 1;
+  font-weight: 700;
+  letter-spacing: -.055em;
+  text-transform: uppercase;
+  text-box: trim-both cap alphabetic;
 }
 
-.work-item__title {
-  margin: 0;
+.disciplines {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: clamp(10px, 2cqw, 16px);
 }
 
-.work-item__desc {
-  line-height: 1.3;
-  margin: 0.5rem 0 0;
-  text-wrap: pretty;
+.disciplines span {
+  background: #bf2030;
+  color: white;
+  border-radius: 99px;
+  padding: .42em .95em;
+  font-size: clamp(14px, 2.4cqw, 20px);
+  line-height: 1.15;
 }
- 
-.work-item__cta {
-  margin-top: 1.5rem; 
-  align-self: flex-start;
-  padding: 0.4rem 1.6rem;
-  border-radius: 999px;
+
+.pending .art {
+  background: #f2f1ef;
+  color: #555;
+  font-size: clamp(16px, 3cqw, 28px);
+  letter-spacing: -.02em;
+}
+
+.work-grid button:is(:hover, :focus-visible) { color: #bf2030; }
+@media (prefers-reduced-motion: no-preference) {
+  .work-grid button { transition: color .2s; }
+  .work-grid .art > * { transition: transform .35s; }
+  .work-grid button:is(:hover, :focus-visible) .art > * { transform: scale(1.045); }
+}
+
+.project-preview {
+  width: min(88vw, 120vh);
+  border: none;
+  background: #101010;
+  color: white;
+  padding: 0;
+  font-family: inherit;
+}
+
+.project-preview::backdrop { background: #000b; }
+.project-preview button {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 1;
+  border: none;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
   background: black;
-  font-family: "new-order", sans-serif;
-  font-size: 1.5rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-decoration: none;
+  color: white;
+  font-size: 24px;
   cursor: pointer;
-  transition: all 0.2s ease;
-  color: #bf2030;
 }
 
-.work-item__cta:hover {
-  color: black;
-  background: transparent;
+.project-preview h2 {
+  margin: 20px 20px 0;
+  font-size: clamp(20px, 3vw, 44px);
+  text-transform: uppercase;
+  letter-spacing: -.055em;
+}
+.project-preview p { margin: 6px 20px 20px; font-size: max(15px, 1.8vw); }
+
+@media (max-width: 700px) {
+  .work-grid { grid-template-columns: 100%; scroll-margin-top: 76px; }
 }
 
 footer {
@@ -171,34 +209,3 @@ footer {
   color: white;
   background: #bf2030;
 }
-
-@media (max-width: 768px) {
-  .work-item {
-    flex-direction: column;
-    height: auto; 
-    gap: 1.5rem;
-  }
- 
-  .work-item__media {
-    height: 300px; 
-  }
- 
-  .work-item__content {
-    text-align: left;
-  }
-
-  .work-item__title {
-    font-size: 1.5rem;
-    text-align: left;
-  }
- 
-  .work-item__header {
-    justify-content: left;
-  }
- 
-  .work-item__cta {
-    margin-top: 1.5rem; 
-    align-self: center;
-  }
-}
-.work-item[id] { scroll-margin-top: 9rem; }

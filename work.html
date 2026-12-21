@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Aidan French</title>
     <link rel="stylesheet" href="system.css" />
-    <link rel="stylesheet" href="work.css" />
+    <link rel="stylesheet" href="work.css?v=grid" />
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
     <link rel="stylesheet" href="https://use.typekit.net/tpo0que.css" />
   </head>
@@ -68,110 +68,72 @@
         <h1>WORK</h1>
       </section>
 
-      <section class="content">
-          <article class="work-item">
-          <div class="work-item__media">
-            <img
-              src="#" alt="No Key Required"
-            />
-          </div>
-          <div class="work-item__content">
-            <div class="work-item__header">
-              <span class="work-item__number">01</span>
-              <h3 class="work-item__title">NO KEY<br/>REQUIRED</h3>
-            </div>
-            <p class="work-item__desc">
-              This project explores the contradiction of forbidden love through the symbol of a lock. 
-            </p>
-            <a href="noKeyRequired.html" class="work-item__cta">VIEW FULL PROJECT</a>
-          </div>
+      <section class="work-grid" id="projects" aria-label="Projects">
+        <article>
+          <button type="button" aria-haspopup="dialog" aria-label="Preview No Key Required">
+            <span class="art"><strong aria-hidden="true">NO KEY<br>REQUIRED</strong></span>
+            <span class="project-name">No Key Required</span>
+          </button>
+          <div class="disciplines"><span>Experimental</span></div>
         </article>
-
-        <article id="reef" class="work-item">
-          <div class="work-item__media">
-            <img
-              src="assets/gbr_project.png"
-              alt="Great Barrier Reef Identity"
-            />
-          </div>
-          <div class="work-item__content">
-            <div class="work-item__header">
-              <span class="work-item__number">02</span>
-              <h3 class="work-item__title">GREAT BARRIER<br/>REEF IDENTITY</h3>
-            </div>
-            <p class="work-item__desc">
-              This project examines the Great Barrier Reef as both an ecological
-              system and a site of layered cultural memory. </br> Beyond its natural beauty, the reef holds deep significance for
-              First Nations communities, whose relationships to the </br> sea, land,
-              and dreaming are embedded within it.
-            </p>
-            <a href="gbr.html" class="work-item__cta">VIEW FULL PROJECT</a>
-          </div>
+        <article>
+          <button type="button" aria-haspopup="dialog" aria-label="Preview Great Barrier Reef">
+            <span class="art"><img alt="" src="assets/gbr_project.png"></span>
+            <span class="project-name">Great Barrier Reef</span>
+          </button>
+          <div class="disciplines"><span>Branding</span></div>
         </article>
-
-        <article id="witchcraft" class="work-item">
-          <div class="work-item__media">
-            <img src="assets/witchcraft_book.png" alt="Book of Witchcraft" />
-          </div>
-          <div class="work-item__content">
-            <div class="work-item__header">
-              <span class="work-item__number">03</span>
-              <h3 class="work-item__title">BOOK OF<br/>WITCHCRAFT</h3>
-            </div>
-            <p class="work-item__desc">
-              Grappling with ideas of individuality, feminism, and societal
-              conformity, this book recontextualizes the idea of a ‘witch,’
-              shedding light on this newfound idea while acknowledging the
-              historical weight of the topic.
-            </p>
-            <a href="witchBook.html" class="work-item__cta">VIEW FULL PROJECT</a>
-          </div>
+        <article>
+          <button type="button" aria-haspopup="dialog" aria-label="Preview Book of Witchcraft">
+            <span class="art"><img alt="" src="assets/witchcraft_book.png"></span>
+            <span class="project-name">Book of Witchcraft</span>
+          </button>
+          <div class="disciplines"><span>Editorial / Book</span></div>
         </article>
-
-        <article id="ledge" class="work-item">
-          <div class="work-item__media">
-            <img src="assets/ledge_platform.png" alt="Ledge Platform" />
-          </div>
-          <div class="work-item__content">
-            <div class="work-item__header">
-              <span class="work-item__number">04</span>
-              <h3 class="work-item__title">LEDGE<br/>PLATFORM</h3>
-            </div>
-            <p class="work-item__desc">
-              This mobile app for NYC gardeners is designed to support fire
-              escape gardens as an accessible form of urban nature. Centered on
-              community, the platform creates a shared space for growers of all
-              levels to exchange knowledge and connect.
-            </p>
-            <a href="ledge.html" class="work-item__cta">VIEW FULL PROJECT</a>
-          </div>
+        <article>
+          <button type="button" aria-haspopup="dialog" aria-label="Preview Ledge">
+            <span class="art"><img alt="" src="assets/ledge_platform.png"></span>
+            <span class="project-name">Ledge</span>
+          </button>
+          <div class="disciplines"><span>Branding</span> <span>Digital Product</span></div>
         </article>
-
-        <article class="work-item">
-          <div class="work-item__media">
-            <img src="assets/book_of_sand.png" alt="Book of Sand Website" />
-          </div>
-          <div class="work-item__content">
-            <div class="work-item__header">
-              <span class="work-item__number">05</span>
-              <h3 class="work-item__title">BOOK OF <br/>SAND WEBSITE</h3>
-            </div>
-            <p class="work-item__desc">
-              This website is heavily inspired by the themes of Jorge Borge’s
-              “The Book of Sand”. it explores non-linearity in a somewhat
-              malevolent way: how interaction can be used to confuse and trap a
-              user or reader.
-            </p>
-            <a href="bookOfSand.html" class="work-item__cta">VIEW FULL PROJECT</a>
-          </div>
+        <article>
+          <button type="button" aria-haspopup="dialog" aria-label="Preview Book of Sand">
+            <span class="art"><img alt="" src="assets/book_of_sand.png"></span>
+            <span class="project-name">Book of Sand</span>
+          </button>
+          <div class="disciplines"><span>Web Design</span> <span>Experimental</span></div>
+        </article>
+        <article class="pending">
+          <div class="art">Coming soon</div>
+          <span class="project-name">Break project A</span>
+        </article>
+        <article class="pending">
+          <div class="art">Coming soon</div>
+          <span class="project-name">Break project B</span>
+        </article>
+        <article class="pending">
+          <div class="art">Coming soon</div>
+          <span class="project-name">Manifesto poster</span>
+          <div class="disciplines"><span>Poster Design</span></div>
+        </article>
+        <article class="pending">
+          <div class="art">Coming soon</div>
+          <span class="project-name">Core 3 final project</span>
         </article>
       </section>
+      <dialog class="project-preview" aria-labelledby="preview-title">
+        <button autofocus aria-label="Close preview">×</button>
+        <div class="preview-art"></div>
+        <h2 id="preview-title"></h2>
+        <p></p>
+      </dialog>
     </main>
 
     <footer>
       <small>&copy; 2026 Aidan French. All rights reserved.</small>
     </footer>
-    <script src="work.js"></script>
+    <script src="work.js?v=grid"></script>
     <script>
       const hamburger = document.querySelector(".hamburger");
       const navigation = document.querySelector(".navigation");

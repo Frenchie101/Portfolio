@@ -122,3 +122,15 @@ Object.entries(configs).forEach(([id, cfg]) => {
 //   const pill = document.querySelector('.work-hero__pill');
 //   animatePillIn(pill);
 // });
+
+const projectDialog = document.querySelector('.project-preview');
+for (const button of document.querySelectorAll('.work-grid button')) {
+  button.addEventListener('click', () => {
+    projectDialog.querySelector('.preview-art').replaceChildren(button.querySelector('.art').cloneNode(true));
+    projectDialog.querySelector('h2').textContent = button.querySelector('.project-name').textContent;
+    const labels = button.parentElement.querySelectorAll('.disciplines span');
+    projectDialog.querySelector('p').textContent = Array.from(labels, label => label.textContent).join(' · ');
+    projectDialog.showModal();
+  });
+}
+projectDialog?.addEventListener('click', () => projectDialog.close());
