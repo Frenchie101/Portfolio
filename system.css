@@ -1,3 +1,5 @@
+:root { --gutter: clamp(1.5rem, 3.125vw, 2rem); }
+
 *, *::before, *::after {
   box-sizing: border-box;
 }
@@ -22,7 +24,7 @@ header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 1rem 1.5rem;
+  padding: 1rem var(--gutter);
   position: sticky;
   top: 0;
   background: transparent;
@@ -55,12 +57,17 @@ header {
   color: black;
 }
 
+@media (min-width: 769px) {
+  .navigation a:last-child { padding-right: 0; }
+}
+
 .about-button:hover  { color: #5e5aa7; }
 .work-button:hover   { color: #bf2030; }
 .contact-button:hover { color: #cfc34c; }
 
 .hamburger {
   display: none;
+  padding-inline: 0;
   background: none;
   border: none;
   font-size: 1.5rem;
@@ -69,7 +76,7 @@ header {
 
 main {
   flex: 1;
-  padding: 2rem;
+  padding: 2rem var(--gutter);
   font-family: "new-order", sans-serif;
   font-size: 1.5rem;
   font-weight: 500;
@@ -95,7 +102,7 @@ footer small {
 
 @media (max-width: 768px) {
   header {
-    padding: 1.2rem 1.5rem;
+    padding-block: 1.2rem;
   }
 
   .mainLogo img {
@@ -111,7 +118,7 @@ footer small {
     display: none;
     position: absolute;
     top: 100%;
-    right: 1.5rem;
+    right: var(--gutter);
     flex-direction: column;
     gap: 1rem;
     background: white;

@@ -25,7 +25,7 @@ main {
 .hero {
   position: relative;
   height: calc(100dvh - var(--header-h));
-  padding: 0 1.5rem 1.5rem;   
+  padding: 0 var(--gutter) 1.5rem;
   overflow: hidden;           
 }
  
@@ -44,10 +44,10 @@ main {
 
 .hero h1 {
   position: absolute;
-  left: 3.5rem;                /* adjust to taste; 1.5rem lines up with the logo */
+  left: var(--gutter);
   bottom: 1.5rem;
   margin: 0;
-  font-size: clamp(5rem, 12.5vw, 20rem);
+  font-size: clamp(min(5rem, 22vw), 12.5vw, 20rem);
   font-weight: 700;
   line-height: 0.8;
   letter-spacing: -0.15em;     /* tight, overlapping letters like the mockup */
@@ -79,7 +79,6 @@ h1 {
 .contact-panel, footer { --yellow: #cfc34c; }
 
 .contact-panel {
-  --edge: max(1.25rem, 3.6vw);
   display: grid;
   gap: max(1rem, 3.2vw);
   padding: 2vw 0 max(4rem, 6vw);
@@ -119,7 +118,7 @@ h1 {
   align-items: center;
   justify-content: space-between;
   width: 100%;
-  padding-inline: var(--edge) 4vw;
+  padding-inline: var(--gutter) 4vw;
   min-height: 20vw;
   font-size: 8.8vw;
   letter-spacing: -.07em;
@@ -135,7 +134,7 @@ h1 {
 .expanded .fields { grid-template-rows: 1fr; }
 #cf-form {
   overflow: hidden;
-  padding-inline: var(--edge) 6vw;
+  padding-inline: var(--gutter) 6vw;
   font-size: max(1rem, 1.7vw);
 }
 
@@ -189,7 +188,7 @@ h1 {
   align-items: center;
   color: inherit;
   text-decoration: none;
-  padding-left: var(--edge);
+  padding-left: var(--gutter);
   min-height: max(3.6rem, 11.6vw);
   font-size: max(1.8rem, 5.85vw);
   letter-spacing: -.06em;

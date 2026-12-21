@@ -29,7 +29,7 @@ main {
 .hero {
   position: relative;
   height: calc(100dvh - var(--header-h));
-  padding: 0 1.5rem 1.5rem;   /* left edge lines up with the header's 1.5rem */
+  padding: 0 var(--gutter) 1.5rem;
   overflow: hidden;           /* clips the pill bleed to the hero */
 }
  
@@ -70,7 +70,6 @@ main {
  
 
 .intro, .selection, footer {
-  --gutter: max(1.5rem, 3.44vw);
   color: #101010;
 }
 
