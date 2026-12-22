@@ -23,31 +23,40 @@
       </nav>
       <button class="hamburger" aria-label="Toggle menu">☰</button>
     </header>
-    <main class="project-page" aria-label="Book of Witchcraft">
-      <div class="media cover" aria-hidden="true"></div>
+    <main class="project-page witchcraft" aria-label="Book of Witchcraft">
+      <a class="enlarge" href="assets/witchcraft/photo-3.webp"><img class="media cover" src="assets/witchcraft/photo-3.webp" fetchpriority="high" alt="Black book cover with a folded triangular flap and exposed stitching"></a>
       <h1>Book of Witchcraft</h1>
       <section class="project-copy">
         <h2>Overview</h2>
         <p>Book of Witchcraft explores individuality, feminism and societal conformity. It reconsiders what it means to be a witch while acknowledging the history of the term.</p>
       </section>
-      <div class="project-gallery" aria-hidden="true">
-        <div class="media"></div>
-        <div class="media"></div>
-        <div class="media"></div>
-        <div class="media"></div>
+      <div class="binding">
+        <a class="enlarge" href="assets/witchcraft/photo-2.webp"><img class="media" src="assets/witchcraft/photo-2.webp" loading="lazy" alt="Upright book with its covers unfolded on either side"></a>
+        <a class="enlarge" href="assets/witchcraft/photo-5.webp"><img class="media" src="assets/witchcraft/photo-5.webp" loading="lazy" alt="Close-up of the stitching along the inside cover"></a>
       </div>
       <section class="project-copy">
         <h2>Challenges</h2>
         <p>Project challenges coming soon.</p>
       </section>
-      <div class="media wide" aria-hidden="true"></div>
+      <div class="interior">
+        <a class="enlarge" href="assets/witchcraft/photo-1.webp"><img class="media" src="assets/witchcraft/photo-1.webp" loading="lazy" alt="Book of Witchcraft open on a plum backdrop with a page mid-turn"></a>
+        <a hidden class="enlarge" href="assets/witchcraft/photo-4.webp"><img class="media" src="assets/witchcraft/photo-4.webp" loading="lazy" alt="An illustrated spread with white type on an orange page"></a>
+      </div>
       <section class="project-copy">
         <h2>Outcome</h2>
         <p>Project outcome coming soon.</p>
       </section>
-      <div class="project-pair" aria-hidden="true">
-        <div class="media"></div>
-        <div class="media"></div>
+      <div class="sequence">
+        <div class="video-frame">
+          <video class="media book-video" autoplay controls muted loop playsinline
+               poster="assets/witchcraft/preview.webp" aria-label="Flip through the pages of Book of Witchcraft">
+            <source src="Wikibook_documentation/Wikibook_Spreads_GIF.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="book-spreads">
+          <a class="enlarge" href="assets/witchcraft/spreads-1.webp"><img class="media" src="assets/witchcraft/spreads-1.webp" loading="lazy" alt="Opening spreads of Witchcraft"></a>
+          <a class="enlarge" href="assets/witchcraft/spreads-2.webp"><img class="media" src="assets/witchcraft/spreads-2.webp" loading="lazy" alt="Later spreads of Witchcraft"></a>
+        </div>
       </div>
       <nav id="project-links" class="project-links" aria-label="Browse projects">
         <a href="gbr.html" aria-label="Previous project, Great Barrier Reef">Previous</a>
@@ -58,7 +67,18 @@
     <footer>
       <small>&copy; 2026 Aidan French. All rights reserved.</small>
     </footer>
+    <dialog class="lightbox" aria-label="Book of Witchcraft gallery">
+      <button class="close" autofocus aria-label="Close gallery"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+      <div class="gallery-stage" aria-live="polite"><img alt=""></div>
+      <button class="prev" aria-label="Previous image"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m8-8-8 8 8 8"/></svg></button>
+      <button class="next" aria-label="Next image"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></button>
+    </dialog>
+    <script src="project-gallery.js"></script>
     <script>
+      const flipbook = document.querySelector(".book-video");
+      flipbook.defaultPlaybackRate = 2;
+      flipbook.playbackRate = 2;
+
       const hamburger = document.querySelector(".hamburger");
       const navigation = document.querySelector(".navigation");
 
