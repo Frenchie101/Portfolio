@@ -25,7 +25,7 @@ main {
 .hero {
   position: relative;
   height: calc(100dvh - var(--header-h));
-  padding: 0 1.5rem 1.5rem;   
+  padding: 0 var(--gutter) 1.5rem;
   overflow: hidden;           
 }
  
@@ -44,10 +44,10 @@ main {
 
 .hero h1 {
   position: absolute;
-  left: 3.5rem;                /* adjust to taste; 1.5rem lines up with the logo */
+  left: var(--gutter);
   bottom: 1.5rem;
   margin: 0;
-  font-size: clamp(5rem, 12.5vw, 20rem);
+  font-size: clamp(min(5rem, 22vw), 12.5vw, 20rem);
   font-weight: 700;
   line-height: 0.8;
   letter-spacing: -0.15em;     /* tight, overlapping letters like the mockup */
@@ -76,102 +76,152 @@ h1 {
 }
  
  
-.content {
-  padding: 2rem 1.5rem;
-  background: #cfc34c;
-}
+.contact-panel, footer { --yellow: #cfc34c; }
 
-footer {
-  background: #cfc34c;
-}
-
-.cf-wrap {
-  max-width: 560px;
-  margin: 0 auto;
-}
-
-.cf-label {
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  display: block;
-  margin-bottom: 8px;
-}
-
-.cf-label span { color: #888; }
-
-.cf-row {
+.contact-panel {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
-  margin-bottom: 20px;
-}
-
-.cf-field { margin-bottom: 20px; }
-
-.cf-input,
-.cf-textarea {
-  width: 100%;
-  border: 4px solid #cfc34c;
-  border-radius: 999px;
-  padding: 14px 22px;
-  font-size: 16px;
-  color: #111;
-  background: #fff;
-  outline: none;
-  font-family: inherit;
-  transition: border-color 0.15s;
-}
-
-.cf-textarea {
-  border-radius: 28px;
-  resize: none;
-  height: 180px;
-  line-height: 1.6;
-}
-
-.cf-input:focus,
-.cf-textarea:focus { border-color: #000000; }
-
-.cf-input::placeholder,
-.cf-textarea::placeholder { color: #aaa; }
-
-.cf-footer {
-  display: flex;
-  justify-content: flex-end;
-  margin-top: 8px;
-}
-
-.cf-btn {
-  background: #cfc34c;
-  color: #fff;
-  border: none;
-  border-radius: 999px;
-  padding: 14px 36px;
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.1em;
+  gap: max(1rem, 3.2vw);
+  padding: 2vw 0 max(4rem, 6vw);
+  background: white;
+  color: black;
+  font-weight: 700;
   text-transform: uppercase;
+  line-height: 1;
+}
+
+
+.contact-panel button {
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  padding: 0;
+  text-align: left;
   cursor: pointer;
-  transition: background 0.15s, transform 0.1s;
 }
 
-.cf-btn:hover { background: #cfc34c; }
-.cf-btn:active { transform: scale(0.97); }
-.cf-btn:disabled { background: #a09cc8; cursor: not-allowed; }
-
-.cf-error {
-  font-size: 13px;
-  color: red;
-  margin: -10px 0 12px;
-  display: none;
+.message-pill, .social {
+  background: var(--yellow);
+  border-radius: 0 50vw 50vw 0;
 }
 
-.cf-success {
-  text-align: center;
-  padding: 2rem 0;
-  display: none;
+.message-pill {
+  scroll-margin-top: 9rem;
+  width: 84%;
+  border-radius: 0 10vw 10vw 0;
 }
 
-.cf-success p { margin: 0 0 6px; }
+.contact-panel .toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding-inline: var(--gutter) 4vw;
+  min-height: 20vw;
+  font-size: 8.8vw;
+  letter-spacing: -.07em;
+  scroll-margin-top: 9rem;
+}
+
+.close { display: none; font-size: max(2.75rem, 6vw); }
+.expanded .close { display: block; }
+.expanded .toggle { min-height: max(5rem, 10vw); font-size: max(1.45rem, 5.45vw); }
+.expanded .message-pill { width: 90.6%; border-radius: 0 6.6vw 6.6vw 0; }
+
+.fields { display: grid; grid-template-rows: 0fr; }
+.expanded .fields { grid-template-rows: 1fr; }
+#cf-form {
+  overflow: hidden;
+  padding-inline: var(--gutter) 6vw;
+  font-size: max(1rem, 1.7vw);
+}
+
+.names {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3vw;
+  margin: .5rem 0 2rem;
+}
+
+#cf-form input, #cf-form textarea {
+  width: 100%;
+  display: block;
+  border: 0;
+  border-bottom: 2px solid;
+  border-radius: 0;
+  margin-top: .75rem;
+  padding: .5em .75em;
+  background: transparent;
+  font: 500 max(1.125rem, 1.7vw)/1.2 "new-order", sans-serif;
+  color: black;
+  resize: vertical;
+  scroll-margin-top: 9rem;
+}
+
+#cf-error { text-transform: none; overflow-wrap: anywhere; }
+#cf-error:empty { display: none; }
+#cf-form button {
+  margin: 2vw 0 3vw;
+  min-height: 44px;
+  font-size: max(2rem, 3.8vw);
+  letter-spacing: -.06em;
+}
+#cf-form button:hover { text-decoration: underline; }
+#cf-form button:disabled { cursor: wait; }
+#cf-form :is(input, textarea):focus {
+  border-color: transparent;
+  border-radius: .75rem;
+  outline: 2px solid black;
+  outline-offset: 0;
+}
+#cf-form button:focus-visible { border-radius: .5rem; }
+.contact-panel :focus-visible { outline: 3px solid black; outline-offset: 3px; }
+.contact-panel .toggle:focus-visible, .social:focus-visible {
+  outline-offset: -6px;
+  border-radius: inherit;
+}
+
+.social {
+  display: flex;
+  align-items: center;
+  color: inherit;
+  text-decoration: none;
+  padding-left: var(--gutter);
+  min-height: max(3.6rem, 11.6vw);
+  font-size: max(1.8rem, 5.85vw);
+  letter-spacing: -.06em;
+}
+.instagram {
+  width: 73%;
+  justify-self: end;
+  border-radius: 50vw 0 0 50vw;
+  padding-left: 7vw;
+}
+.linkedin { width: 50%; }
+.expanded .social { min-height: max(3.5rem, 7.5vw); font-size: max(1.65rem, 4.2vw); }
+.expanded { gap: max(.9rem, 1.6vw); }
+.social:is(:hover, :focus-visible) { width: 95%; }
+.message-pill:has(.toggle[aria-expanded="false"]:hover) { width: 96%; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .fields { transition: grid-template-rows .45s ease-in-out; }
+  .contact-panel { transition: gap .45s; }
+  .message-pill, .social, .toggle {
+    transition: width .45s, min-height .45s, font-size .45s, border-radius .45s;
+  }
+}
+
+@media (max-width: 600px) {
+  .contact-panel { padding-top: 2rem; }
+  .message-pill { width: 88%; }
+  .expanded .message-pill { width: 95%; }
+  .contact-panel .toggle { min-height: 23vw; font-size: 8.2vw; }
+  .expanded .toggle { min-height: 5rem; }
+  .names { grid-template-columns: 1fr; gap: 1.5rem; margin-bottom: 1.5rem; }
+  #cf-form button { margin-block: 1rem; }
+  .linkedin { width: 63%; }
+}
+
+footer { background: var(--yellow); }

@@ -25,7 +25,7 @@ main {
 .hero {
   position: relative;
   height: calc(100dvh - var(--header-h));
-  padding: 0 1.5rem 1.5rem;   
+  padding: 0 var(--gutter) 1.5rem;
   overflow: hidden;           
 }
  
@@ -44,7 +44,7 @@ main {
 
 .hero h1 {
   position: absolute;
-  left: 3.5rem;                
+  left: var(--gutter);
   bottom: 1.5rem;
   margin: 0;
   font-size: clamp(5rem, 12.5vw, 20rem);
@@ -76,128 +76,106 @@ h1 {
 }
  
  
-.content {
-  padding: 2rem 1.5rem;
-  padding-top: 4rem;
-  background: #bf2030;
+.work-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 var(--gutter);
+  padding: var(--gutter) var(--gutter) 6vw;
+  scroll-margin-top: 90px;
+  background: white;
+  color: #101010;
 }
 
-footer {
-  background: #bf2030;
+.work-grid article {
+  container-type: inline-size;
+  margin-bottom: clamp(40px, 4.25vw, 82px);
 }
 
+.work-grid a {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
 
-.work-list {
-  display: flex;
-  flex-direction: column;
-  gap: 3rem;
+.art {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 700 / 380;
+  overflow: hidden;
+  background: #101010;
+  color: white;
+  container-type: inline-size;
 }
- 
-.work-item {
-  display: flex;
-  align-items: stretch; 
-  gap: 3rem;
-  padding-bottom: 3rem;
-  margin: 1rem;
-}
- 
-.work-item__media {
-  flex: 1;
-  height: 380px;
-  background: #bf2030;
-}
- 
-.work-item__media img {
+
+.art video {
   width: 100%;
   height: 100%;
-  object-fit: cover; 
-  display: block;
-}
- 
-.work-item__content {
-  flex: 1;
-  height: 380px;
-  display: flex;
-  flex-direction: column;
-}
- 
-.work-item__header {
-  display: flex;
-  gap: 2rem;
-  align-items: center;
-  font-size: 2rem;
-  letter-spacing: -0.07rem;
-  padding: 0;
-  justify-content: flex-start;
-}
- 
-.work-item__number {
-  font-size: 6rem;
-  font-weight: 800;
-  line-height: 1;
-}
-
-.work-item__title {
-  margin: 0;
-}
-
-.work-item__desc {
-  line-height: 1.3;
-  margin: 0.5rem 0 0;
-  text-wrap: pretty;
-}
- 
-.work-item__cta {
-  margin-top: 1.5rem; 
-  align-self: flex-start;
-  padding: 0.4rem 1.6rem;
-  border-radius: 999px;
+  min-height: 0;
+  object-fit: contain;
   background: black;
-  font-family: "new-order", sans-serif;
-  font-size: 1.5rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-decoration: none;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  color: #bf2030;
+  pointer-events: none;
 }
 
-.work-item__cta:hover {
-  color: black;
-  background: transparent;
+.art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.art strong {
+  font-size: 18cqw;
+  line-height: .91;
+  letter-spacing: -.07em;
+  text-align: center;
+}
+
+.project-name {
+  display: block;
+  margin-top: clamp(14px, 3cqw, 24px);
+  font-size: max(22px, 6.65cqw);
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: -.055em;
+  text-transform: uppercase;
+  text-box: trim-both cap alphabetic;
+}
+
+.disciplines {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: clamp(10px, 2cqw, 16px);
+}
+
+.disciplines span {
+  background: #bf2030;
+  color: white;
+  border-radius: 99px;
+  padding: .42em .95em;
+  font-size: clamp(14px, 2.4cqw, 20px);
+  line-height: 1.15;
+}
+
+.pending .art {
+  background: #f2f1ef;
+  color: #555;
+  font-size: clamp(16px, 3cqw, 28px);
+  letter-spacing: -.02em;
+}
+
+.work-grid a:is(:hover, :focus-visible) { color: #bf2030; }
+@media (prefers-reduced-motion: no-preference) {
+  .work-grid a { transition: color .2s; }
+  .work-grid .art > * { transition: transform .35s; }
+  .work-grid a:is(:hover, :focus-visible) .art > * { transform: scale(1.045); }
+}
+
+@media (max-width: 700px) {
+  .work-grid { grid-template-columns: 100%; scroll-margin-top: 76px; }
 }
 
 footer {
+  --copyright-opacity: .9;
+  color: white;
   background: #bf2030;
 }
-
-@media (max-width: 768px) {
-  .work-item {
-    flex-direction: column;
-    height: auto; 
-    gap: 1.5rem;
-  }
- 
-  .work-item__media {
-    height: 300px; 
-  }
- 
-  .work-item__content {
-    text-align: left;
-  }
-
-  .work-item__title {
-    font-size: 1.5rem;
-    text-align: left;
-  }
- 
-  .work-item__header {
-    justify-content: left;
-  }
- 
-  .work-item__cta {
-    margin-top: 1.5rem; 
-    align-self: center;
-  }
-} 

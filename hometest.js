@@ -3,19 +3,19 @@ const configs = {
     x: 199.29, y: 29.25, w: 126.78, h: 126.78, rx: 63.39,
     dir: 'left',
     rightEdge: 326.07,
-    href: 'home.html'
+    href: 'contact.html'
   },
   red: {
     x: 116.89, y: 216.93, w: 65.74, h: 65.74, rx: 32.87,
     dir: 'left',
     rightEdge: 182.63,
-    href: 'home.html'
+    href: 'work.html'
   },
   purple: {
     x: 468.35, y: 225.82, w: 114.70, h: 114.70, rx: 57.35,
     dir: 'right',
     leftEdge: 468.35,
-    href: 'home.html'
+    href: 'about.html'
   }
 };
 

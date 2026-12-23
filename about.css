@@ -25,7 +25,7 @@ main {
 .hero {
   position: relative;
   height: calc(100dvh - var(--header-h));
-  padding: 0 1.5rem 1.5rem;   
+  padding: 0 var(--gutter) 1.5rem;
   overflow: hidden;           
 }
  
@@ -44,14 +44,14 @@ main {
 
 .hero h1 {
   position: absolute;
-  left: 3.5rem;                /* adjust to taste; 1.5rem lines up with the logo */
+  left: var(--gutter);
   bottom: 1.5rem;
   margin: 0;
   font-size: clamp(5rem, 12.5vw, 20rem);
   font-weight: 700;
   line-height: 0.8;
-  letter-spacing: -0.15em;     /* tight, overlapping letters like the mockup */
-  pointer-events: none;        /* never blocks hover on the shapes */
+  letter-spacing: -0.15em;     
+  pointer-events: none;        
 }
 
 .fade-overlay {
@@ -76,11 +76,96 @@ h1 {
 }
  
  
-.content {
-  padding: 2rem 1.5rem;
+footer { --copyright-opacity: .9; }
+
+.profile, footer {
   background: #5e5aa7;
+  color: white;
 }
 
-footer {
-  background: #5e5aa7;
+.profile {
+  font-size: clamp(1rem, 1.325vw, 1.35rem);
+  line-height: 1.2;
+  padding-bottom: 4rem;
 }
+
+.profile h2, .profile p { margin: 0; }
+
+.profile-intro {
+  display: grid;
+  grid-template-columns: 47fr 31fr;
+  gap: 1.3vw;
+  align-items: end;
+  padding: 4vw var(--gutter) 2vw;
+  border-bottom: 4px solid white;
+}
+
+.portrait-frame {
+  aspect-ratio: 711 / 848;
+  overflow: hidden;
+  background: white;
+}
+
+.portrait-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 53% bottom;
+  transform: translateY(6%);
+}
+
+.profile h2 {
+  text-transform: uppercase;
+  margin-bottom: 2.2vw;
+  font-size: 1em;
+}
+
+.profile-copy { letter-spacing: -0.02em; }
+.profile-copy p + p { text-indent: 1.25em; }
+
+.profile-details {
+  display: grid;
+  grid-template-columns: 24.3fr 32.2fr 16.2fr 22.7fr;
+  padding: 3.6vw var(--gutter) 5vw;
+}
+
+.profile-details section:not(:last-child) { padding-right: 1rem; }
+.profile-details h2 { font-size: 1.8em; }
+.profile-details p + p { margin-top: 1.2em; }
+.profile-details section:not(:first-child) strong { text-transform: uppercase; }
+
+.profile .resume-button {
+  display: inline-block;
+  margin-left: var(--gutter);
+  color: inherit;
+  font-weight: 700;
+  text-underline-offset: .25em;
+}
+
+@media (max-width: 1100px) {
+  .profile-intro {
+    padding: 4vw var(--gutter);
+    grid-template-columns: 1fr 1fr;
+    gap: 4vw;
+  }
+  .profile-details {
+    grid-template-columns: repeat(2, 1fr);
+    padding: 4vw var(--gutter);
+    row-gap: 3rem;
+  }
+}
+
+@media (max-width: 700px) {
+  .profile { line-height: 1.25; }
+  .profile-intro, .profile-details {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding: 2rem var(--gutter);
+  }
+  .profile h2 { margin-bottom: 1rem; }
+  .profile-details p + p { margin-top: 1em; }
+}
+
+.profile-copy h2 { margin-bottom: 1em; }
+.profile-copy p, .profile-details p { text-wrap: pretty; }
